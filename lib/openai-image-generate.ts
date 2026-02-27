@@ -14,8 +14,12 @@ export async function openaiTextToImage(prompt: string) {
   });
 
   const imageData = repsonse?.data?.[0]?.b64_json;
+
   if (!imageData) {
     console.error("No image data found");
     return;
   }
+
+  const buffer = Buffer.from(imageData, "base64");
+  return buffer;
 }
